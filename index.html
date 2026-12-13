@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12051d"><title>A surprise just for you 🎀</title>
+<style>
+:root{--p:#ff4fa3;--v:#8b5cff;--c:#27e1ff;--g:#ffd166;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#12051d;color:#fff;font-family:"Trebuchet MS",system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+#bg{position:fixed;inset:0;width:100%;height:100%}
+.blob{position:fixed;width:90vmax;height:90vmax;border-radius:50%;left:-30vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(139,92,255,.55),transparent);animation:drift 18s ease-in-out infinite alternate;will-change:transform}
+.blob.b2{left:auto;right:-35vmax;top:auto;bottom:-35vmax;background:radial-gradient(closest-side,rgba(255,79,163,.5),transparent);animation-duration:23s}
+@keyframes drift{to{transform:translate3d(18vmax,12vmax,0) scale(1.15)}}
+main{position:fixed;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+[hidden]{display:none!important}
+.card{width:min(92vw,520px);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:clamp(22px,5vw,38px);border-radius:30px;text-align:center;background:linear-gradient(160deg,rgba(60,22,96,.78),rgba(26,8,44,.82));border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 80px -20px #000,0 0 60px -10px rgba(255,79,163,.45);perspective:800px}
+.card.in{animation:in .65s cubic-bezier(.2,.9,.25,1.15) both}
+.card.out{animation:out .25s ease-in both}
+@keyframes in{from{opacity:0;transform:translate3d(0,34px,0) scale(.9) rotateX(14deg)}}
+@keyframes out{to{opacity:0;transform:translate3d(0,-24px,0) scale(.94)}}
+.chip{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,209,102,.4);font-size:12px;letter-spacing:.2em;font-weight:800;color:var(--g)}
+.em{font-size:clamp(54px,17vw,86px);margin:10px 0 2px;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translate3d(0,-10px,0) rotate(6deg) scale(1.06)}}
+h1{margin:.3em 0 .35em;font-size:clamp(24px,7vw,36px);line-height:1.12;font-weight:900;background:linear-gradient(90deg,#fff,var(--g),var(--p),var(--c),#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+p{margin:.2em 0 1em;font-size:clamp(15px,4.2vw,18px);line-height:1.45;color:#e9d9ff}
+.hint{min-height:1.4em;color:var(--c);font-size:14px}
+.row{display:grid;gap:12px}
+.btn{position:relative;overflow:hidden;min-height:56px;width:100%;padding:15px 20px;border:0;border-radius:18px;font:inherit;font-weight:900;letter-spacing:.05em;color:#fff;background:linear-gradient(135deg,var(--p),var(--v));box-shadow:0 12px 30px -10px var(--p);cursor:pointer;transition:transform .15s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:sw 3s ease-in-out infinite}
+@keyframes sw{60%,to{transform:translateX(120%)}}
+.btn.alt{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);box-shadow:none}
+.btn:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.dots b{width:9px;height:9px;border-radius:9px;background:rgba(255,255,255,.2);transition:.4s}
+.dots b.on{width:26px;background:linear-gradient(90deg,var(--p),var(--c))}
+#gift{display:grid;justify-items:center;gap:18px;gap:clamp(8px,2.4dvh,18px);text-align:center;position:relative;transition:opacity .5s,transform .5s}
+#gift.gone{opacity:0;transform:scale(1.4)}
+#gift h1{margin:0;font-size:clamp(28px,10vw,54px);font-size:clamp(24px,min(10vw,7dvh),54px)}
+.rays{position:fixed;left:50%;top:50%;width:110vmax;height:110vmax;margin:-55vmax 0 0 -55vmax;border-radius:50%;background:repeating-conic-gradient(rgba(255,209,102,.3) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 70%);mask:radial-gradient(closest-side,#000 10%,transparent 70%);opacity:0;transition:opacity .8s;animation:spin 16s linear infinite;pointer-events:none;will-change:transform}
+.open~.rays,#gift.open .rays{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gb{position:relative;width:min(58vw,240px);width:min(58vw,240px,30dvh);aspect-ratio:1;cursor:pointer;animation:bob 2.4s ease-in-out infinite;border:0;background:none;padding:0;z-index:1}
+.gb.shake{animation:shake .65s}
+@keyframes bob{50%{transform:translate3d(0,-14px,0) rotate(-2deg)}}
+@keyframes shake{20%{transform:rotate(-9deg) scale(1.05)}40%{transform:rotate(9deg) scale(1.08)}60%{transform:rotate(-7deg) scale(1.1)}80%{transform:rotate(6deg) scale(1.12)}}
+.body,.lid{position:absolute;overflow:hidden}
+.body{left:6%;right:6%;bottom:0;height:64%;border-radius:10px 10px 20px 20px;background:linear-gradient(135deg,#ff4fa3,#b3199f);box-shadow:0 20px 40px -10px #000}
+.lid{left:0;right:0;top:14%;height:25%;border-radius:12px;background:linear-gradient(135deg,#ff74ba,#9b1aa8);transform-origin:0 100%;z-index:2;transition:transform 1s cubic-bezier(.3,1.5,.4,1);overflow:visible}
+.body::before,.lid::before{content:"";position:absolute;left:41%;width:18%;top:0;bottom:0;background:linear-gradient(#ffe9a8,var(--g))}
+.lid::before{border-radius:4px}
+.bow{position:absolute;left:50%;top:-34%;width:44%;height:50%;margin-left:-22%}
+.bow::before,.bow::after{content:"";position:absolute;top:10%;width:55%;height:80%;border:6px solid var(--g);border-radius:60% 60% 60% 60%}
+.bow::before{left:-6%;transform:rotate(-28deg)}.bow::after{right:-6%;transform:rotate(28deg)}
+#gift.open .lid{transform:translate3d(-14%,-190%,0) rotate(-42deg)}
+.tap{margin:0;font-weight:900;letter-spacing:.12em;color:var(--g);animation:pu 1.4s ease-in-out infinite;z-index:1}
+@keyframes pu{50%{opacity:.4;transform:scale(.96)}}
+#vid{display:grid;place-items:center;max-width:100%;animation:in .8s cubic-bezier(.2,.9,.25,1.15) both}
+.vw{border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 2px rgba(255,255,255,.2),0 0 60px -6px var(--p);line-height:0}
+video{display:block;width:auto;height:auto;aspect-ratio:auto 9/16;max-width:min(94vw,460px);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));object-fit:contain;background:#000}
+/* ending screen: its own full-screen layer, sized by BOTH width and height so it fits every phone */
+#fin{position:fixed;inset:0;z-index:30;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:rgba(18,5,29,.5);padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#fin h1{font-size:clamp(24px,9vw,44px);font-size:clamp(22px,min(9vw,7dvh),44px);margin:.1em 0 .15em}
+#fin p{margin:.1em 0 .9em}
+/* short screens (landscape phones, small phones) */
+@media (max-height:620px){
+.card{padding:clamp(14px,3.5dvh,22px);border-radius:24px}
+.em{font-size:clamp(34px,10dvh,54px);margin:4px 0 0}
+h1{margin:.2em 0 .25em;font-size:clamp(20px,min(6.4vw,6.4dvh),30px)}
+p{margin:.1em 0 .6em;font-size:clamp(13px,3.6dvh,16px);line-height:1.35}
+.btn{min-height:48px;padding:10px 16px}.row{gap:8px}.dots{margin-top:12px}
+#fin h1{font-size:clamp(20px,min(8vw,8dvh),34px)}
+}
+@media (max-height:430px){.em{display:none}.row{grid-auto-flow:column;grid-auto-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head><body>
+<canvas id="bg"></canvas><i class="blob"></i><i class="blob b2"></i>
+<audio id="a" src="assets/soundtrack.m4a" preload="auto"></audio>
+<main>
+<section class="card" id="card" aria-live="polite"></section>
+<div id="gift" hidden><div class="rays"></div>
+<h1>A SURPRISE<br>JUST FOR YOU</h1>
+<button class="gb" id="gb" aria-label="Open the gift"><div class="lid"><i class="bow"></i></div><div class="body"></div></button>
+<p class="tap">TAP TO OPEN, KIDDO 🎁</p></div>
+<div id="vid" hidden>
+<div class="vw"><video id="v" playsinline muted preload="auto" src="assets/surprise.mp4" aria-label="Surprise video"></video></div>
+</div></main>
+<div id="fin" hidden><div class="card in" role="status"><h1>HAHAHAHA MILO KIDDO 😭</h1><p>Mission accomplished. 🎀</p><button class="btn alt" id="rp">REPLAY ↺</button></div></div>
+<script>
+const $=s=>document.querySelector(s),a=$('#a'),v=$('#v'),card=$('#card'),fn=$('#fin');
+/* VOLUME CHECK tuning. Open the site with ?debug to see the measured numbers on a real phone.
+   minDb = how loud (dBFS) the test beep must be at the mic; minSnr = how far above room noise. Raise them to be stricter. */
+const CHK={f:1046.5,minDb:-45,minSnr:20},DBG=/[?&]debug/.test(location.search);
+const S=[
+{c:'FOR MILO KIDDO',e:'🔆',t:"FIRST, LET'S GET YOUR SCREEN READY ☀️",p:"Make sure your screen is bright enough to enjoy the surprise.",y:"DONE, READY!",n:"NOT YET",h:"No rush. Adjust your brightness in quick settings, then tap DONE, READY!"},
+{c:'JUST FOR YOU',e:'🎧',t:"NOW THE SOUND 🔊",p:"Make sure you can hear your device comfortably.",y:"SOUND IS READY",n:"LET ME ADJUST IT",h:"Use your volume buttons or system controls. Your device volume is always yours to set."},
+{c:'HEY, KIDDO',e:'🤨',t:"Are you sure?",y:"YES"},
+{c:'ONLY FOR YOU',e:'😳',t:"Are you REALLY sure?",y:"YES, 100%"},
+{c:'LAST STEP, CHAMP',e:'🚀',t:"Okay... volume check?",y:"YES, I'M READY"}];
+let t0=0,want=false,vidOn=false,done=false,opened=false,started=false,wl=null,fails=0,tone=null,dbg='';
+const buzz=n=>navigator.vibrate&&navigator.vibrate(n||12);
+/* one renderer for every card: o = {c chip, e emoji, t title, p text, i hint, y/n button labels, onY/onN handlers, d dots lit, w delay} */
+function render(o){card.className='card out';setTimeout(()=>{
+card.innerHTML=`<span class="chip">${o.c}</span><div class="em">${o.e}</div><h1>${o.t}</h1>${o.p?`<p>${o.p}</p>`:''}<p class="hint" id="hint" role="status">${o.i||''}</p>${o.y||o.n?`<div class="row">${o.y?`<button class="btn" id="y">${o.y}</button>`:''}${o.n?`<button class="btn alt" id="n">${o.n}</button>`:''}</div>`:''}<div class="dots">${S.map((_,k)=>`<b class="${k<=o.d?'on':''}"></b>`).join('')}</div>`;
+if(o.y)$('#y').onclick=o.onY;if(o.n)$('#n').onclick=o.onN;
+card.className='card in'},o.w==null?250:o.w)}
+function show(n){const s=S[n];render({...s,d:n,w:n?250:0,onY:()=>{buzz();n<S.length-1?show(n+1):verify()},onN:()=>{buzz();$('#hint').textContent=s.h}})}
+/* ---- volume check: a browser can't READ the system volume, so we HEAR it ----
+   play a test beep at full media volume, listen with the mic, pass only if it's loud enough. All local: nothing recorded or sent. */
+const L=S.length-1,VC='VOLUME CHECK';
+const wav=()=>{const sr=22050,pg=.32,gp=.22,n=Math.round(sr*(3*pg+2*gp)),b=new ArrayBuffer(44+n*2),d=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
+w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+for(let i=0;i<n;i++){const t=i/sr,k=t%(pg+gp),g=k<pg?Math.min(1,k/.05,(pg-k)/.05):0;d.setInt16(44+i*2,Math.sin(6.2832*CHK.f*t)*g*.45*32767,true)}
+return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const cardMic=()=>render({c:VC,e:'🎤',t:'I NEED YOUR MIC 🎤',p:'Allow the microphone so I can hear a quick test beep and check that your volume is at 100%. Nothing is recorded or sent anywhere.',y:'TRY AGAIN',n:(fails>=2||!navigator.mediaDevices)?"SKIP, I'LL SET 100% MYSELF":'',d:L,onY:verify,onN:()=>{buzz();start()}});
+const cardErr=()=>render({c:VC,e:'🔇',t:"COULDN'T PLAY THE BEEP",p:"Something blocked the test sound. Make sure your device isn't muted, then try again.",y:'TRY AGAIN',d:L,onY:verify});
+const cardLow=()=>render({c:VC,e:'🔉',t:'NOT AT 100% YET 😤',p:"Your volume isn't maxed out. Press volume-up until it's ALL the way up, then check again. Wearing earbuds? Take them out so the mic can hear the beep.",i:dbg,y:'CHECK AGAIN',d:L,onY:verify});
+const cardOk=()=>{render({c:VC,e:'✅',t:'LOUD AND CLEAR!',p:'Volume is maxed. Get ready…',i:dbg,d:L,w:0});setTimeout(start,1000)};
+async function verify(){
+buzz();const AC=window.AudioContext||window.webkitAudioContext;
+/* unlock both audio elements inside this tap so they're allowed to play after the mic prompt */
+tone=tone||new Audio(wav());
+for(const e of [a,tone]){e.muted=true;e.play().then(()=>{e.pause();e.currentTime=0;e.muted=false}).catch(()=>{e.muted=false})}
+render({c:VC,e:'👂',t:'LISTENING… 🔊',p:'Playing a quick test beep and listening with your mic. Nothing is recorded or sent anywhere.',d:L});
+if(!AC){fails++;return cardMic()}
+const ac=new AC();ac.resume&&ac.resume();let stream;
+try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+catch(e){fails++;ac.close();return cardMic()}
+const bp=ac.createBiquadFilter(),an=ac.createAnalyser(),buf=new Float32Array(2048);
+bp.type='bandpass';bp.frequency.value=CHK.f;bp.Q.value=12;an.fftSize=2048;
+ac.createMediaStreamSource(stream).connect(bp);bp.connect(an);
+const lvl=()=>{an.getFloatTimeDomainData(buf);let s=0;for(let i=0;i<2048;i++)s+=buf[i]*buf[i];return 10*Math.log10(s/2048+1e-12)};
+let noise=-120,peak=-120,played=true;
+for(let i=0;i<18;i++){await wait(35);noise=Math.max(noise,lvl())}   /* room noise at the beep's pitch */
+try{tone.currentTime=0;tone.volume=1;await tone.play()}catch(e){played=false}
+if(played){const end=performance.now()+2300;while(performance.now()<end){await wait(30);peak=Math.max(peak,lvl())}}
+stream.getTracks().forEach(t=>t.stop());ac.close();tone.pause();
+if(!played)return cardErr();
+dbg=DBG?`peak ${peak.toFixed(1)} dB · noise ${noise.toFixed(1)} dB · need ≥${CHK.minDb} and +${CHK.minSnr}`:'';
+(peak>=CHK.minDb&&peak-noise>=CHK.minSnr)?cardOk():cardLow()}
+/* ONE persistent audio controller: media volume only, never device volume */
+const ramp=()=>{if(!t0)return .05;const s=(performance.now()-t0)/1e3;if(s<10)return .05+.05*s/10;if(s<13){const k=(s-10)/3;return .1+.9*k*k*(3-2*k)}return 1};
+const vol=()=>{a.volume=Math.max(0,Math.min(1,ramp()))};
+a.onplaying=()=>{if(!t0)t0=performance.now()};
+a.onplay=()=>{done=false;fn.hidden=true};
+function start(){if(started)return;started=true;t0=0;a.muted=false;a.volume=.05;a.loop=true;want=true;a.play().catch(()=>{});setInterval(vol,250);vol();
+if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:'A surprise just for you 🎀',artist:'A little surprise'});
+navigator.mediaSession.setActionHandler('play',()=>{want=true;a.play()});navigator.mediaSession.setActionHandler('pause',()=>{want=false;a.pause()})}catch(e){}}
+card.className='card out';setTimeout(()=>{card.hidden=true;$('#gift').hidden=false},280)}
+$('#gb').onclick=()=>{if(opened)return;opened=true;const g=$('#gb');buzz([30,40,60]);g.classList.add('shake');
+if(want&&a.paused)a.play().catch(()=>{});
+setTimeout(()=>{g.classList.remove('shake');g.style.animation='none';$('#gift').classList.add('open');burst(170);buzz(80)},680);
+setTimeout(reveal,2600)};
+function reveal(){a.loop=false;$('#gift').classList.add('gone');
+setTimeout(()=>{$('#gift').hidden=true;$('#vid').hidden=false;vidOn=true;v.muted=true;v.currentTime=Math.min(a.currentTime,(v.duration||1e9)-.05);v.play().catch(()=>{});lock()},520)}
+const lock=()=>{try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}catch(e){}};
+/* audio is the master clock; video (muted) follows it so the soundtrack never plays twice */
+setInterval(()=>{if(!vidOn)return;const d=a.currentTime-v.currentTime;
+if(!a.ended&&a.paused!==v.paused)a.paused?v.pause():v.play().catch(()=>{});
+if(!v.seeking){if(Math.abs(d)>.4)v.currentTime=a.currentTime;else v.playbackRate=Math.abs(d)>.05?1+Math.max(-.06,Math.min(.06,d*.6)):1}},200);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&want){if(a.paused&&!a.ended)a.play().catch(()=>{});if(vidOn){v.currentTime=a.currentTime;lock()}}});
+const fin=()=>{if(done)return;done=true;fn.hidden=false;burst(160)};
+a.onended=v.onended=fin;
+$('#rp').onclick=()=>{fn.hidden=true;a.currentTime=0;v.currentTime=0;want=true;a.play();v.play().catch(()=>{})};
+/* canvas: floating sparkles + confetti, DPR capped, pauses with the tab */
+const cv=$('#bg'),x=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,D=Math.min(devicePixelRatio||1,1.5),P=[],F=[];const C=['#ff4fa3','#8b5cff','#27e1ff','#ffd166','#fff'],G=['✦','♥','✧','★'];
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
+const n0=RM?8:(navigator.hardwareConcurrency||4)<=4?24:40;
+for(let i=0;i<n0;i++)P.push({x:Math.random()*W,y:Math.random()*H,s:10+Math.random()*22,v:.2+Math.random()*.7,w:Math.random()*6,g:G[i%4],c:C[i%5]});
+function burst(n,cx=W/2,cy=H/2){if(RM)return;for(let i=0;i<n&&F.length<240;i++){const r=Math.random()*6.28,s=3+Math.random()*(n>20?12:5);F.push({x:cx,y:cy,vx:Math.cos(r)*s,vy:Math.sin(r)*s-3,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:C[i%5],l:1,w:5+Math.random()*7})}}
+addEventListener('pointerdown',e=>burst(8,e.clientX,e.clientY));
+(function f(){x.clearRect(0,0,W,H);x.globalAlpha=.55;
+for(const p of P){p.y-=p.v;p.w+=.02;if(p.y<-30){p.y=H+30;p.x=Math.random()*W}x.fillStyle=p.c;x.font=p.s+'px serif';x.fillText(p.g,p.x+Math.sin(p.w)*18,p.y)}
+x.globalAlpha=1;
+for(let i=F.length-1;i>=0;i--){const q=F[i];q.vy+=.22;q.vx*=.99;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;q.l-=.008;if(q.l<=0||q.y>H+20){F.splice(i,1);continue}
+x.save();x.globalAlpha=q.l;x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-q.w/2,-q.w/4,q.w,q.w/2);x.restore()}
+requestAnimationFrame(f)})();
+show(0);
+</script></body></html>
